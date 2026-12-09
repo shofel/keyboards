@@ -17,7 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Host tests (bisect, oneshot, compose, scheme drift)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Host tests (bisect, oneshot, compose, scheme drift, word trainer)
         run: make test
 
   build:

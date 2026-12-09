@@ -48,7 +48,22 @@ flash: build
 	exit 1
 
 # All off-target host tests (pure logic; no QMK, no hardware).
-test: test-layer-retap test-oneshot test-leader-fsm test-angle test-toggle test-quote test-compose test-schemes test-schemes-unit test-leader-prefix test-typing-corpus test-keylog test-ru-layout lint-leader
+test: test-layer-retap test-oneshot test-leader-fsm test-angle test-toggle test-quote test-compose test-schemes test-schemes-unit test-leader-prefix test-typing-corpus test-keylog test-ru-layout lint-leader test-trainer
+
+.PHONY: trainer trainer-install test-trainer gen-trainer
+trainer:
+	python3 tools/ru_trainer.py
+
+trainer-install:
+	python3 tools/ru_trainer.py --install-desktop
+
+gen-trainer:
+	python3 tools/gen_trainer_layout.py
+
+test-trainer:
+	python3 tools/gen_trainer_layout.py --check
+	python3 tools/test_ru_trainer.py
+	node --test apps/ru-trainer/core.test.mjs
 
 .PHONY: test-layer-retap
 # State-based OSL retaps, exercised around the stock QMK action model.
@@ -125,6 +140,7 @@ lint-leader:
 # Regenerate docs/reference.md + the in-LAYOUT scheme comments from keymap.c.
 gen-docs:
 	python3 tools/gen_layer_schemes.py --write
+	python3 tools/gen_trainer_layout.py
 
 %:
 	@test -n "$(QMK_FIRMWARE_ROOT)" || { echo "qmk_firmware not configured: qmk config user.qmk_home" >&2; exit 1; }

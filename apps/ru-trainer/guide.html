@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cantor trainer · learning plan</title><style>
+:root{font-family:system-ui,sans-serif;color:#203047;background:#f3f6fa;line-height:1.5}
+body{margin:0}main{max-width:900px;margin:auto;padding:30px 20px 50px}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.15}h2{font-size:20px}p{margin:.5rem 0}
+.card,ol.steps>li{background:white;border:1px solid #d8e0eb;border-radius:12px;padding:18px;margin:14px 0}
+.pass{border-left:5px solid #218454}.pending{border-left:5px solid #b37c12}.info{border-left:5px solid #5269a1}.fail{border-left:5px solid #b3261e}
+ol.steps{list-style:none;counter-reset:steps;padding:0}ol.steps>li{counter-increment:steps}
+ol.steps>li h2:before{content:counter(steps) ". ";color:#5269a1}ol.steps>li h2{margin:0 0 8px}
+.see{color:#315b42;margin-top:10px}
+a{color:#175b9f}code{overflow-wrap:anywhere}small,.muted{color:#58677a}strong{font-weight:650}
+.decision{font-size:19px;font-weight:650}
+details{margin-top:24px}summary{cursor:pointer}footer{margin-top:24px;font-size:14px}
+/* optional components */
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:99px;margin-right:6px;vertical-align:2px}
+.t-pass{background:#e3f3ea;color:#1b6b44}.t-pending{background:#f8eed8;color:#8a5f0d}.t-info{background:#e6ebf6;color:#3d5288}.t-fail{background:#f8e1df;color:#8f1e18}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.grid .card{margin:0}
+.flow{background:white;border:1px solid #d8e0eb;border-radius:12px;padding:16px 18px;overflow-x:auto}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.node{padding:5px 11px;border-radius:8px;border:1.5px solid #d8e0eb;background:#f8fafc;font-size:14px;white-space:nowrap}
+.node.pass{border-color:#218454}.node.pending{border-color:#b37c12}.node.info{border-color:#5269a1}.node.fail{border-color:#b3261e}
+.arr{color:#8a96a8}
+/* dark theme: follows the system/browser setting */
+@media (prefers-color-scheme:dark){
+:root{color-scheme:dark;color:#dde4ee;background:#12161c}
+.card,ol.steps>li,.flow{background:#1b2129;border-color:#2f3946}
+.pass{border-left-color:#3fb27a}.pending{border-left-color:#d9a43c}.info{border-left-color:#8399d8}.fail{border-left-color:#e06a60}
+ol.steps>li h2:before{color:#8399d8}
+.see{color:#8fd3a9}
+a{color:#82b8ef}small,.muted{color:#9ba7b6}
+.t-pass{background:#173627;color:#8fe0b3}.t-pending{background:#3a2c10;color:#f0c675}.t-info{background:#222b45;color:#adbbec}.t-fail{background:#421f1c;color:#f3a7a0}
+.node{background:#212833;border-color:#2f3946}
+.node.pass{border-color:#3fb27a}.node.pending{border-color:#d9a43c}.node.info{border-color:#8399d8}.node.fail{border-color:#e06a60}
+.arr{color:#7d8898}
+}
+</style></head><body><main>
+<h1>Practise useful Russian words, then revisit them later.</h1>
+<p><a href="http://127.0.0.1:48917/">Open the trainer after launching it</a> · Balanced Russian on Cantor, not stock ЙЦУКЕН.</p>
+<section class="card pass"><strong>Offline trainer: warmup, whole-word practice, gradual pools and review.</strong><p>Warmup shows the layout. Play starts with short words, introduces useful new vocabulary and mixes in review. There are no isolated-letter drills and no speed or perfection gate.</p></section>
+<section class="card"><strong>Read the Russian text, not the physical key.</strong><p>The default mode checks actual Russian symbols in the input field after Compose commits them. Slava confirmed that Cantor already produces Russian correctly through Compose. Browser tests cover the app’s committed-text handling; physical typing inside this trainer has not yet been checked. Input is case-insensitive, but е and ё remain different.</p></section>
+<ol class="steps"><li><h2>Launch locally and inspect</h2><p>Open “Cantor Russian Words” from the application menu, or run <code>python3 tools/ru_trainer.py</code> from the repository. If the menu entry is missing, first run <code>python3 tools/ru_trainer.py --install-desktop</code> there. No sign-in. The launcher opens <code>http://127.0.0.1:48917/</code> and starts a loopback-only server; it stops after the page stops sending heartbeats.</p><p class="see"><strong>You should see:</strong> Warmup with a split-keyboard diagram. Its letters come from the firmware source, not a manually copied layout.</p></li>
+<li><h2>Select input, then play whole words</h2><p>Use your actual balanced Russian layer for complete physical training. The selector only changes app interpretation: it does not switch your keyboard. In BOO mode use your existing Latin BOO layer with a Latin host layout. Dashed diagram keys cannot be emitted from BOO at that position: native input or an explicitly assisted click is required.</p><p class="see"><strong>You should see:</strong> a short word, your input, and optional key labels. Finish with Space or Enter. Spaces inside later phrases are part of the target. Backspace and cursor edits work normally.</p></li>
+<li><h2>Let the pool grow—or steer it</h2><p>After exposure to six distinct words in a pack, the next pack becomes available. Misses and skips count as exposure; this is not a mastery claim. Earlier vocabulary stays in the pool. “More new words” expands immediately; “Review seen words” concentrates on words already encountered. Challenge words are optional.</p><p>Selection favours a curated useful pool, fewer unfamiliar letters, manageable length, due review and patterns from words needing support. Review follows intervening words and later days. New words with familiar patterns help test transfer beyond a memorised pack. All Russian letters occur somewhere in the curriculum; rare letters do not receive equal weight.</p><p class="see"><strong>You should see:</strong> useful vocabulary expanding without a forced easy-word loop. The diagram, hint button, skip and harder controls remain available.</p></li>
+<li><h2>Back up progress, not keystrokes</h2><p>Progress is stored locally in the browser profile: attempts, word/pattern review counters and preferences. Raw typed sequences are not saved. Export and import provide a portable backup. Cleaning the profile can erase progress. Chromium uses a dedicated trainer profile; Firefox fallback uses its normal profile.</p><p class="see"><strong>You should see:</strong> per-visit clean-typing counts and letter exposure. Clean means no corrections or explicit assistance, not proof of blind recall; diagram glances cannot be detected. Clicks, hints and pasted text are marked assisted. No private text or usage logs are read.</p></li></ol>
+<details><summary>Evidence and limits</summary><p>The curriculum is hand-curated, not claimed corpus frequency ranking. The exact six-word exposure threshold, novelty weights and review intervals are engineering heuristics, not established scientific constants. Pattern difficulty is estimated from supported versus clean words containing those patterns; it is not a sensor for individual finger timing. No WPM gate or retention guarantee is asserted.</p><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5476736/">Smith &amp; Scarf (2017)</a>: distributed practice across days; no universal optimum for this layout.</li><li><a href="https://doi.org/10.3200/JMBR.36.2.212-224">Guadagnoli &amp; Lee (2004)</a>: appropriate challenge depends on skill/task. Abstract checked; full text not checked.</li><li><a href="https://doi.org/10.1177/1745691615569000">Soderstrom &amp; Bjork (2015)</a>: immediate practice performance is not retention. Abstract checked; full text not checked.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event">Browser composition events</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">localStorage</a>: committed-text input and origin/profile-dependent persistence.</li><li><a href="http://127.0.0.1:48917/reference.html">Generated firmware reference (while trainer is running)</a>: the canonical switching instructions and complete key-level facts.</li></ul><p>Local app assets have no remote dependencies. Following an external evidence link is your own browser navigation. No background service, firmware modification or system-wide keyboard hook is installed.</p></details>
+<p class="decision">Reply in the chat where this guide was shared: Works / Request changes — tell me the word or input mode that failed.</p><footer>The launcher is per-user. It does not need sudo, a network account, or a change to the shared Harness service.</footer>
+</main></body></html>

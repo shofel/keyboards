@@ -24,6 +24,39 @@ What's interesting about it:
 This is a QMK [external userspace](https://github.com/qmk/qmk_userspace) — keymaps
 and modules that build against upstream `qmk_firmware` without living inside it.
 
+## Local Russian word trainer
+
+A small offline browser app for the balanced Russian layer: inspect the split
+layout in warmup, then practise useful whole words with gradual novelty and spaced
+review. It accepts actual Russian text or maps emitted BOO characters in-app;
+silent BOO positions are explicitly assisted, not silently omitted.
+
+```bash
+python3 tools/ru_trainer.py --install-desktop  # once, per-user menu entry
+python3 tools/ru_trainer.py                    # or launch directly
+```
+
+Open **Cantor Russian Words** from the application menu. Python 3 and Chromium
+are sufficient; Firefox is a normal-window fallback. No npm install, build,
+account or network connection is needed. The launcher serves only loopback,
+opens a dedicated Chromium app profile, and stops its server after idle grace.
+Progress stays in that browser profile; use Export/Import for backups.
+
+[Trainer guide](apps/ru-trainer/guide.html) covers the learning heuristics and
+input limits. Native mode reads the committed Russian text in the field, not raw
+key positions. Cantor/Compose output is user-confirmed; automated app tests use
+synthetic composition and do not replace physical typing inside the trainer.
+
+- `make test-trainer`: mapping drift, scheduler and isolated launcher/server tests
+  (Python + Node 24, only for development/tests).
+- `make gen-trainer`: regenerate the diagram's model from the firmware after a
+  layout edit; `make test` rejects stale models.
+- Uninstall: remove the per-user `cantor-ru-trainer.desktop` entry from
+  `$XDG_DATA_HOME/applications` (default `~/.local/share/applications`). The app
+  has no system service. Keep the checkout in place while its launcher is installed.
+  Export before deleting the dedicated `cantor-ru-trainer/browser` data directory
+  under `$XDG_DATA_HOME` (default `~/.local/share`).
+
 ## Structure
 
 This repository follows the [official QMK userspace template](https://github.com/qmk/qmk_userspace) structure:
