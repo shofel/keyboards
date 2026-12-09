@@ -1,0 +1,300 @@
+{
+  "source": "layouts/split_3x6_3/shofel/keymap.c",
+  "sha256": "a74baacc8853fc6e69f254f23b9467b50b6c69018f62a57f8ccaf5442aa39baf",
+  "keys": [
+    {
+      "index": 0,
+      "boo": "·",
+      "ru": "·",
+      "letter": false,
+      "simulatable": false
+    },
+    {
+      "index": 1,
+      "boo": "'",
+      "ru": "у",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 2,
+      "boo": ",",
+      "ru": "п",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 3,
+      "boo": "u",
+      "ru": "я",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 4,
+      "boo": "c",
+      "ru": "л",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 5,
+      "boo": "v",
+      "ru": "э",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 6,
+      "boo": "q",
+      "ru": "ё",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 7,
+      "boo": "f",
+      "ru": "д",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 8,
+      "boo": "d",
+      "ru": "а",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 9,
+      "boo": "l",
+      "ru": "м",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 10,
+      "boo": "y",
+      "ru": "ч",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 11,
+      "boo": "/",
+      "ru": "ж",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 12,
+      "boo": "·",
+      "ru": "ъ",
+      "letter": true,
+      "simulatable": false
+    },
+    {
+      "index": 13,
+      "boo": "a",
+      "ru": "и",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 14,
+      "boo": "o",
+      "ru": "в",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 15,
+      "boo": "e",
+      "ru": "е",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 16,
+      "boo": "s",
+      "ru": "н",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 17,
+      "boo": "g",
+      "ru": "ц",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 18,
+      "boo": "b",
+      "ru": "ш",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 19,
+      "boo": "n",
+      "ru": "к",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 20,
+      "boo": "t",
+      "ru": "о",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 21,
+      "boo": "r",
+      "ru": "т",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 22,
+      "boo": "i",
+      "ru": "с",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 23,
+      "boo": "-",
+      "ru": "з",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 24,
+      "boo": "·",
+      "ru": "·",
+      "letter": false,
+      "simulatable": false
+    },
+    {
+      "index": 25,
+      "boo": "·",
+      "ru": "ы",
+      "letter": true,
+      "simulatable": false
+    },
+    {
+      "index": 26,
+      "boo": "x",
+      "ru": "г",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 27,
+      "boo": ".",
+      "ru": "ю",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 28,
+      "boo": "w",
+      "ru": "р",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 29,
+      "boo": "z",
+      "ru": "щ",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 30,
+      "boo": "p",
+      "ru": "ф",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 31,
+      "boo": "h",
+      "ru": "б",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 32,
+      "boo": "m",
+      "ru": "ь",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 33,
+      "boo": "k",
+      "ru": "й",
+      "letter": true,
+      "simulatable": true
+    },
+    {
+      "index": 34,
+      "boo": "j",
+      "ru": ".",
+      "letter": false,
+      "simulatable": false
+    },
+    {
+      "index": 35,
+      "boo": "·",
+      "ru": "х",
+      "letter": true,
+      "simulatable": false
+    },
+    {
+      "index": 36,
+      "boo": "LEAD",
+      "ru": "__",
+      "letter": false,
+      "simulatable": false
+    },
+    {
+      "index": 37,
+      "boo": "sft",
+      "ru": "__",
+      "letter": false,
+      "simulatable": false
+    },
+    {
+      "index": 38,
+      "boo": "SYM",
+      "ru": "__",
+      "letter": false,
+      "simulatable": false
+    },
+    {
+      "index": 39,
+      "boo": "ret",
+      "ru": "__",
+      "letter": false,
+      "simulatable": false
+    },
+    {
+      "index": 40,
+      "boo": "spc",
+      "ru": "__",
+      "letter": false,
+      "simulatable": false
+    },
+    {
+      "index": 41,
+      "boo": "LEAD",
+      "ru": "__",
+      "letter": false,
+      "simulatable": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantor · Russian words</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head><body><main>
+<header><p class="muted">CANTOR · BALANCED RUSSIAN · LOCAL & OFFLINE</p><h1>Useful words. New muscle memory.</h1><p>Inspect the layout, then practise whole words. Keep the diagram as long as it helps.</p></header>
+<section class="card info" id="status" role="status">Loading your firmware-derived layout…</section>
+<nav class="toolbar" aria-label="Training mode"><button id="warmup" aria-pressed="true">Warmup · inspect</button><button id="play" aria-pressed="false">Play · words</button><label>Input <select id="mode"><option value="native">Balanced Russian · actual Unicode</option><option value="boo">BOO · in-app mapping</option></select></label></nav>
+<section class="card" id="input-help"><strong>Use your balanced Russian layer, not ЙЦУКЕН.</strong><p>The app reads the text your keyboard produces. Switching this selector does not switch your firmware. <a href="reference.html#leader-sequences" target="_blank" rel="noopener">Open generated switching reference ↗</a></p></section>
+<section class="card" id="practice" hidden>
+<div class="practice-top"><span class="tag t-info" id="pack"></span><span id="session" class="muted">0 words this visit</span></div>
+<p class="muted" id="prompt-label">Type this word; finish with Space or Enter.</p>
+<div id="target" lang="ru" aria-live="polite" aria-label="Target word"></div>
+<label class="entry-label" for="answer">Your typing</label><input id="answer" type="text" lang="ru" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-describedby="feedback input-note">
+<p id="feedback" role="status">Take your time. Accuracy before speed; no speed gate.</p>
+<p id="input-note" class="muted">Corrections count as practice. Hints, clicks and pasted text are marked assisted, not clean typing.</p>
+<div class="toolbar"><button id="hint">Show next key</button><button id="skip">Skip word</button><button id="harder">More new words</button><button id="review" aria-pressed="false">Review seen words</button></div>
+<div class="toolbar"><label><input id="labels" type="checkbox" checked> Show labels during play</label><label><input id="personal" type="checkbox"> Include my challenge words: который · щука · чей · твой</label></div>
+</section>
+<section class="card" id="layout-section"><h2 id="layout-title">Inspect the layout</h2><p class="muted" id="board-note">Hover or focus a key to inspect its letter and BOO equivalent. Click during play for assisted input.</p><div id="board" aria-label="Balanced Russian split keyboard"></div><p class="muted">Diagram generated from the same keymap as your firmware. This is not a second hand-maintained layout.</p></section>
+<div class="grid"><section class="card"><h2>Your progress</h2><p id="progress">No words yet.</p><p id="coverage" lang="ru"></p><p id="storage" class="muted"></p><div class="toolbar"><button id="export">Export progress</button><button id="import-button">Import progress</button><input id="import" type="file" accept="application/json,.json" hidden><button id="reset">Reset progress…</button></div></section><section class="card"><h2>Why this word?</h2><p id="reason">Play starts with short, useful words, not letter drills.</p><p>New useful words mix with spaced review. Harder patterns are not withheld until perfection. You can ask for more novelty or review at any time.</p><p><a href="guide.html">Learning plan, input limits and evidence</a></p></section></div>
+<details><summary>Input and privacy</summary><p>Native mode scores committed Unicode, not Compose prefixes. Text outside this trainer is never read. No accounts, analytics or remote requests. Only curriculum progress is stored in this browser profile; raw typed sequences are not saved.</p><p>BOO mapping follows emitted Latin characters, not laptop QWERTY positions. Some Russian positions have no BOO output: use native mode for full physical practice. Clicks are an explicitly assisted fallback.</p><p>Closing the app stops its local server after a short idle grace period. Browser data cleanup can remove progress; export a backup when it matters.</p></details>
+<footer>Pause for discomfort. Brief repeated sessions beat a forced marathon. No keyboard firmware changes are made by this app.</footer>
+</main><script type="module" src="app.mjs"></script></body></html>
