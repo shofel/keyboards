@@ -10,7 +10,7 @@ endif
 QMK_FIRMWARE_ROOT = $(shell qmk config -ro user.qmk_home 2>/dev/null | cut -d= -f2 | sed -e 's@^None$$@@g')
 
 # Convenience targets — build and flash the Cantor keymap.
-.PHONY: build flash test test-oneshot test-leader-fsm test-compose test-schemes test-schemes-unit test-leader-prefix test-typing-corpus test-keylog test-ru-layout lint-leader gen-docs corpus corpus-ru
+.PHONY: build flash test test-oneshot test-leader-fsm test-compose test-schemes test-schemes-unit test-leader-prefix test-typing-corpus test-keylog test-ru-layout lint-leader test-layer-hint layer-hint-install gen-docs corpus corpus-ru
 
 build:
 	qmk compile -kb cantor -km shofel
@@ -48,7 +48,7 @@ flash: build
 	exit 1
 
 # All off-target host tests (pure logic; no QMK, no hardware).
-test: test-layer-retap test-oneshot test-leader-fsm test-angle test-toggle test-quote test-compose test-schemes test-schemes-unit test-leader-prefix test-typing-corpus test-keylog test-ru-layout lint-leader test-trainer
+test: test-layer-retap test-oneshot test-leader-fsm test-angle test-toggle test-quote test-compose test-schemes test-schemes-unit test-leader-prefix test-typing-corpus test-keylog test-ru-layout lint-leader test-layer-hint test-trainer
 
 .PHONY: trainer trainer-install test-trainer gen-trainer
 trainer:
@@ -137,10 +137,22 @@ corpus-ru:
 lint-leader:
 	python3 tools/check_leader_prefix.py
 
-# Regenerate docs/reference.md + the in-LAYOUT scheme comments from keymap.c.
+# Regenerate docs/reference.md, the in-LAYOUT scheme comments, the trainer
+# layout and the layer-hint data module from keymap.c.
 gen-docs:
 	python3 tools/gen_layer_schemes.py --write
 	python3 tools/gen_trainer_layout.py
+	python3 tools/gen_layer_hint.py
+
+# Drift check: the GNOME layer-hint overlay's grid must match the keymap.
+test-layer-hint:
+	python3 tools/gen_layer_hint.py --check
+
+# Copy the extension into the user's GNOME Shell extension dir (no root).
+layer-hint-install:
+	mkdir -p $$HOME/.local/share/gnome-shell/extensions/cantor-layer-hint@shofel
+	cp desktop/layer-hint/metadata.json desktop/layer-hint/extension.js desktop/layer-hint/layerData.js $$HOME/.local/share/gnome-shell/extensions/cantor-layer-hint@shofel/
+	@echo "Installed. Enable with: gnome-extensions enable cantor-layer-hint@shofel"
 
 %:
 	@test -n "$(QMK_FIRMWARE_ROOT)" || { echo "qmk_firmware not configured: qmk config user.qmk_home" >&2; exit 1; }
