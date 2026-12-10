@@ -1,0 +1,7 @@
+{
+    "uuid": "cantor-layer-hint@shofel",
+    "name": "Cantor layer hint",
+    "description": "Super+G pops a map of the Cantor SYMBOLS layer; it auto-hides. Data is generated from the keymap, so it never drifts from the firmware.",
+    "url": "https://github.com/shofel/keyboards",
+    "shell-version": ["45", "46", "47", "48", "49", "50"]
+}
