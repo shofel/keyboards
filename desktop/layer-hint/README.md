@@ -23,6 +23,10 @@ make layer-hint-install
 gnome-extensions enable cantor-layer-hint@shofel
 ```
 
+On NixOS with home-manager, [nix/cantor-layer-hint.nix](../../nix/cantor-layer-hint.nix)
+installs the same files and enables the extension declaratively — see its
+header comment for wiring.
+
 The first install needs a GNOME Shell restart (log out/in once) before the
 extension is discoverable; afterwards toggling needs no restart. To disable:
 `gnome-extensions disable cantor-layer-hint@shofel` — to remove, delete
