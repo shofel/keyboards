@@ -100,7 +100,7 @@ export default class CantorLayerHintExtension extends Extension {
 
     _grabAccelerator() {
         try {
-            this._actionId = global.grab_accelerator(HOTKEY, Meta.KeyBindingFlags.NONE);
+            this._actionId = global.display.grab_accelerator(HOTKEY, Meta.KeyBindingFlags.NONE);
         } catch (e) {
             this._actionId = Meta.KeyBindingAction.NONE;
         }
@@ -123,7 +123,7 @@ export default class CantorLayerHintExtension extends Extension {
         }
         if (this._actionId !== Meta.KeyBindingAction.NONE) {
             try {
-                global.ungrab_accelerator(this._actionId);
+                global.display.ungrab_accelerator(this._actionId);
             } catch (e) {
                 // already gone — nothing to do
             }
