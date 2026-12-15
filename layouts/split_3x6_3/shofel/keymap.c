@@ -954,13 +954,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
    */
   [L_RU_OPT] = LAYOUT_split_3x6_3(/* GENERATED scheme — edit the array, then `make gen-docs`.
        ·  у  п  я  л  э        ё  д  а  м  ч  ж
-       ъ  и  в  е  н  ц        ш  к  о  т  с  з
-       ·  ы  г  ю  р  щ        ф  б  ь  й  .  х
+       ъ  и  в  е  н  щ        ш  к  о  т  с  з
+       ·  ы  г  ю  р  ц        ф  б  ь  й  .  х
              __  __  __        __  __  __
   */
            XX      , RU_U    , RU_P    , RU_YA   , RU_L   , RU_EE   , RU_YO  , RU_D    , RU_A   , RU_M   , RU_CH   , RU_ZH   ,
-           RU_HARD , RU_I    , RU_V    , RU_E    , RU_N   , RU_TS   , RU_SH  , RU_K    , RU_O   , RU_T   , RU_S    , RU_Z    ,
-           XX      , RU_YERU , RU_G    , RU_YU   , RU_R   , RU_SHCH , RU_F   , RU_B    , RU_SOFT, RU_Y   , RU_DOT  , RU_H    ,
+           RU_HARD , RU_I    , RU_V    , RU_E    , RU_N   , RU_SHCH , RU_SH  , RU_K    , RU_O   , RU_T   , RU_S    , RU_Z    ,
+           XX      , RU_YERU , RU_G    , RU_YU   , RU_R   , RU_TS   , RU_F   , RU_B    , RU_SOFT, RU_Y   , RU_DOT  , RU_H    ,
 
                                      __ ,    __ ,   __ ,       __ ,   __ ,   __
   ),

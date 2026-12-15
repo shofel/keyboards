@@ -116,7 +116,7 @@
   <header class="reveal">
     <p class="eyebrow">Cantor · L_RU_OPT · leader → (r+n)</p>
     <h1>A balanced ЙЦУКЕН alternative</h1>
-    <p class="lede">A second Russian layer for the Cantor, placed by simulated annealing against <b>this keyboard's own typing</b> — 82,357 Cyrillic letters — and its published effort model. The goal was BOO's roll-feel <b>without its annoying (досадные) SFB</b>. It reaches the highest roll rate and the lowest same-finger rate of any candidate at once, and lives alongside stock ЙЦУКЕН — each a leader-chord away.</p>
+    <p class="lede">A second Russian layer for the Cantor, placed by simulated annealing against <b>this keyboard's own typing</b> — 91,555 Cyrillic letters — and its published effort model. The goal was BOO's roll-feel <b>without its annoying (досадные) SFB</b>. It reaches the highest roll rate and the lowest same-finger rate of any candidate at once, and lives alongside stock ЙЦУКЕН — each a leader-chord away.</p>
   </header>
 
   <section>
@@ -141,6 +141,7 @@
       <div class="mcard"><div class="mlabel">Left middle</div><div class="stack">я е ю</div><div class="mnote">iotated vowels</div></div>
       <div class="mcard"><div class="mlabel">Left index</div><div class="stack">л н р</div><div class="mnote">sonorants</div></div>
       <div class="mcard"><div class="mlabel">Right index</div><div class="stack">д к б</div><div class="mnote">stops · ДиКоБраз</div></div>
+      <div class="mcard"><div class="mlabel">Mirror pairs</div><div class="stack">щ·ш</div><div class="mnote">with э·ё and ц·ф — touching keys either side of the split</div></div>
     </div>
   </section>
 
@@ -172,12 +173,12 @@
       <div class="note"><span class="k">Coexists</span><span class="v">Shipped as a <b>second layer, L_RU_OPT</b>. Stock ЙЦУКЕН (L_RUSSIAN) is untouched, so muscle memory and the balanced layout are both available — no forced relearning.</span></div>
       <div class="note"><span class="k">Activate</span><span class="v">Press <b>leader, then the r+n chord</b> — exactly the mechanism the r+v (vim) / r+w (Windows) backend chords already use. A gated combo emits a token the armed leader captures, so it can't misfire on "turn"/"born". Compose backend.</span></div>
       <div class="note"><span class="k">The trade</span><span class="v">It tilts alternation into rolls (49% vs the baselines' ~70%) — the balanced choice, not roll-first. SFB stays the heaviest penalty, so one same-finger bigram is never traded for a roll; the annoying SFB can't sneak back.</span></div>
-      <div class="note"><span class="k">Status</span><span class="v">Compiles clean (39,588 B) and <span style="font-family:var(--font-mono);font-size:.85em">make test</span> is green. <b>Flashed to the left half</b> — the overlays (SYM/NUM), Ctrl and leader work after a layer-order fix. Still bedding into the fingers; the fast-English <span style="font-family:var(--font-mono);font-size:.85em">r+n</span> combo isn't stress-tested yet.</span></div>
+      <div class="note"><span class="k">Status</span><span class="v">Compiles clean and <span style="font-family:var(--font-mono);font-size:.85em">make test</span> is green. The pre-swap layout is <b>flashed to the left half</b> — the overlays (SYM/NUM), Ctrl and leader work after a layer-order fix — but the <span style="font-family:var(--font-mono);font-size:.85em">ц↔щ</span> swap is <b>not flashed yet</b> (needs <span style="font-family:var(--font-mono);font-size:.85em">make flash</span>). Still bedding into the fingers; the fast-English <span style="font-family:var(--font-mono);font-size:.85em">r+n</span> combo isn't stress-tested yet.</span></div>
     </div>
     <pre><b>[L_RU_OPT]  — leader,(r+n)</b>
 XX,       RU_U,  RU_P,  RU_YA,   RU_L,  RU_EE,    RU_YO, RU_D,  RU_A,    RU_M,  RU_CH,  RU_ZH,
-RU_HARD,  RU_I,  RU_V,  RU_E,    RU_N,  RU_TS,    RU_SH, RU_K,  RU_O,    RU_T,  RU_S,   RU_Z,
-XX,       RU_YERU,RU_G, RU_YU,   RU_R,  RU_SHCH,  RU_F,  RU_B,  RU_SOFT, RU_Y,  RU_DOT, RU_H,
+RU_HARD,  RU_I,  RU_V,  RU_E,    RU_N,  RU_SHCH,  RU_SH, RU_K,  RU_O,    RU_T,  RU_S,   RU_Z,
+XX,       RU_YERU,RU_G, RU_YU,   RU_R,  RU_TS,    RU_F,  RU_B,  RU_SOFT, RU_Y,  RU_DOT, RU_H,
 <b>ъ (RU_HARD) is a real key at the outer-pinky home — no combo</b></pre>
   </section>
 
@@ -189,8 +190,8 @@ XX,       RU_YERU,RU_G, RU_YU,   RU_R,  RU_SHCH,  RU_F,  RU_B,  RU_SOFT, RU_Y,  
   const FCOLOR = { pinky:"#7488b5", ring:"#3f9a8f", mid:"#8a72c0", index:"#c0705f" };
   const letters = [
     ["·","у","п","я","л","э","ё","д","а","м","ч","ж"],
-    ["ъ","и","в","е","н","ц","ш","к","о","т","с","з"],
-    ["·","ы","г","ю","р","щ","ф","б","ь","й",".","х"],
+    ["ъ","и","в","е","н","щ","ш","к","о","т","с","з"],
+    ["·","ы","г","ю","р","ц","ф","б","ь","й",".","х"],
   ];
   const comfort = [
     [1,4,6,8,6,2, 2,6,8,6,4,3],
@@ -241,12 +242,12 @@ XX,       RU_YERU,RU_G, RU_YU,   RU_R,  RU_SHCH,  RU_F,  RU_B,  RU_SOFT, RU_Y,  
   Object.entries(FCOLOR).forEach(([n,col])=>{ const g=document.createElement("span"); g.className="grp"; g.innerHTML=`<span class="fdot" style="background:${col}"></span>${n}`; fk.appendChild(g); });
 
   const rows = [
-    { name:"ЙЦУКЕН", tag:"stock GOST 1953", sfb:20.42, roll:13.7, alt:53.0, eff:3.591, score:15.94 },
-    { name:"Вестник", tag:"Koz 2024", sfb:2.11, roll:16.2, alt:68.9, eff:2.334, score:3.45 },
-    { name:"Kharlamak", tag:"Kharlee", sfb:2.73, roll:11.3, alt:71.1, eff:2.246, score:3.76 },
-    { name:"Balanced", tag:"L_RU_OPT", sfb:1.58, roll:29.9, alt:49.2, eff:2.268, score:2.63, win:true },
+    { name:"ЙЦУКЕН", tag:"stock GOST 1953", sfb:20.35, roll:13.6, alt:53.1, eff:3.591, score:15.88 },
+    { name:"Вестник", tag:"Koz 2024", sfb:2.10, roll:16.1, alt:69.0, eff:2.332, score:3.43 },
+    { name:"Kharlamak", tag:"Kharlee", sfb:2.72, roll:11.3, alt:71.1, eff:2.245, score:3.76 },
+    { name:"Balanced", tag:"L_RU_OPT", sfb:1.61, roll:30.0, alt:49.1, eff:2.265, score:2.65, win:true },
   ];
-  const maxSfb = 20.42, maxRoll = 29.9;
+  const maxSfb = 20.35, maxRoll = 30.0;
   const mb = document.getElementById("metrics");
   rows.forEach(r=>{
     const tr = document.createElement("tr"); if (r.win) tr.className="win";

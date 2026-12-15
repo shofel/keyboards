@@ -48,8 +48,8 @@ Balanced Russian layer — the optimised alternative to ЙЦУКЕН, reached by
 
 ```
 ·  у  п  я  л  э        ё  д  а  м  ч  ж
-ъ  и  в  е  н  ц        ш  к  о  т  с  з
-·  ы  г  ю  р  щ        ф  б  ь  й  .  х
+ъ  и  в  е  н  щ        ш  к  о  т  с  з
+·  ы  г  ю  р  ц        ф  б  ь  й  .  х
       __  __  __        __  __  __
 ```
 

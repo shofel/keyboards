@@ -27,3 +27,8 @@ build/
 
 # Created by `make test-compose` importing the generator module
 __pycache__/
+
+# Agent/browser scratch — never part of the keymap
+.claude/
+.playwright-mcp/
+live.html
