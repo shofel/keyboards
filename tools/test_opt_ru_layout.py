@@ -280,8 +280,8 @@ def test_shipped_russian_layer_is_jcuken():
 SHIPPED_RU_OPT = {}
 for _r, _row in enumerate([
     "·упялэёдамчж",
-    "ъивенцшкотсз",
-    "·ыгюрщфбьй.х",
+    "ъивенщшкотсз",
+    "·ыгюрцфбьй.х",
 ]):
     for _c, _ch in enumerate(_row):
         if _ch not in ("·", "."):

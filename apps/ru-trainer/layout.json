@@ -1,6 +1,6 @@
 {
   "source": "layouts/split_3x6_3/shofel/keymap.c",
-  "sha256": "a74baacc8853fc6e69f254f23b9467b50b6c69018f62a57f8ccaf5442aa39baf",
+  "sha256": "466653453530904551c1664c07c79bd8df1b6cc50411f4c5f991790937510f22",
   "keys": [
     {
       "index": 0,
@@ -124,7 +124,7 @@
     {
       "index": 17,
       "boo": "g",
-      "ru": "ц",
+      "ru": "щ",
       "letter": true,
       "simulatable": true
     },
@@ -208,7 +208,7 @@
     {
       "index": 29,
       "boo": "z",
-      "ru": "щ",
+      "ru": "ц",
       "letter": true,
       "simulatable": true
     },
