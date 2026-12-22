@@ -15,7 +15,7 @@ def test_no_duplicate_sequences():
     seqs = [l.split(" : ")[0] for l in lines]
     assert len(seqs) == len(set(seqs)), "duplicate compose sequence"
 
-# Emoji: the 11 flowers + reactions, under the private '%' (keysym 'percent') prefix.
+# Emoji: flowers + reactions, under the private '%' (keysym 'percent') prefix.
 EMOJI_EXPECTED = {
     "t": ("🌷", 0x1F337),
     "r": ("🌹", 0x1F339),
@@ -28,6 +28,7 @@ EMOJI_EXPECTED = {
     "k": ("🤔", 0x1F914),
     "m": ("🧐", 0x1F9D0),
     "n": ("🤝", 0x1F91D),
+    "b": ("💪", 0x1F4AA),
 }
 
 def test_emoji_in_xcompose():
@@ -36,8 +37,8 @@ def test_emoji_in_xcompose():
         assert f'<Multi_key> <percent> <{sel}> : "{glyph}" U{cp:04X}' in out, f"missing emoji {sel}"
 
 def test_emoji_prefix_isolated():
-    # Every emoji sequence uses the <percent> first-key, and exactly the 11 of them
-    # do — so the private '%' prefix stays clear of the q / Q / dollar maps.
+    # Every emoji sequence uses the <percent> first-key, and exactly the ones
+    # listed above do — so the private '%' prefix stays clear of the q / Q / dollar maps.
     lines = [l for l in g.gen_xcompose().splitlines() if l.startswith("<Multi_key>")]
     pct_lines = [l for l in lines if l.split()[1] == "<percent>"]
     assert len(pct_lines) == len(EMOJI_EXPECTED), "emoji count under <percent> prefix wrong"

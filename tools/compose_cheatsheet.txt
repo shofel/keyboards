@@ -85,3 +85,4 @@ Cantor compose-mode Russian — Compose is Scroll Lock.
   🤔  U+1F914   Compose % k
   🧐  U+1F9D0   Compose % m
   🤝  U+1F91D   Compose % n
+  💪  U+1F4AA   Compose % b

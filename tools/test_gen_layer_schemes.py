@@ -207,7 +207,7 @@ def test_group_leader_seqs_rejects_divergent_docs():
 
 def test_extract_emoji_real():
     emo = g.extract_emoji(g.KEYMAP.read_text(encoding="utf-8"))
-    assert ("t", "🌷", "tulip") in emo and len(emo) == 11
+    assert ("t", "🌷", "tulip") in emo and ("b", "💪", "biceps") in emo and len(emo) == 12
 
 def test_emoji_table_bolds_word():
     doc = g.gen_doc(g.KEYMAP.read_text(encoding="utf-8"))

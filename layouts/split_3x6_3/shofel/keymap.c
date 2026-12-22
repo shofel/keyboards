@@ -532,6 +532,7 @@ static const struct { uint16_t sel; const char *code; } emoji_seqs[] = {
   {KC_K, "%k"},  // 🤔 think
   {KC_M, "%m"},  // 🧐 monocle
   {KC_N, "%n"},  // 🤝 handshake
+  {KC_B, "%b"},  // 💪 biceps
 };
 
 /* The matcher's view of the leader set: keys (lead_key_table) + the action each
