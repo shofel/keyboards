@@ -84,6 +84,7 @@ EMOJI = [
     (0x1F914, "k", "🤔", "think"),
     (0x1F9D0, "m", "🧐", "monocle"),
     (0x1F91D, "n", "🤝", "handshake"),
+    (0x1F4AA, "b", "💪", "biceps"),
 ]
 
 # Keysym names for selector chars whose keysym name isn't the char itself.

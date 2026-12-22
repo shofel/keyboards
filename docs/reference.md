@@ -392,6 +392,7 @@ Tap `LEAD`, then the keys in order. Mirror pairs (either hand) share one entry; 
 | `k` | thin**k** | 🤔 |
 | `m` | **m**onocle | 🧐 |
 | `n` | ha**n**dshake | 🤝 |
+| `b` | **b**iceps | 💪 |
 
 ## Design
 
