@@ -405,8 +405,8 @@ def loser_card(word, jc, opt):
     return f"""      <div class="wordcard">
         <div class="wordhead"><span class="word">{word}</span>{pills}</div>
         <div class="boards">
-          <div class="bwrap"><div class="boardcap">Сбалансированная</div>{opt_svg}</div>
           <div class="bwrap"><div class="boardcap">ЙЦУКЕН</div>{jc_svg}</div>
+          <div class="bwrap"><div class="boardcap">Сбалансированная</div>{opt_svg}</div>
         </div>
       </div>"""
 
@@ -578,9 +578,8 @@ def gen():
   <section>
     <h2><span class="n">03</span>Неудачные слова</h2>
     <p class="sub">Честность прежде всего: и на сбалансированной раскладке есть слова,
-    где без заедания или ножниц не обходится. Здесь таких — десять. В отличие от разделов
-    выше, борды перевёрнуты: слева — сбалансированная, справа — ЙЦУКЕН; оба размечены
-    целиком, чтобы видеть цену рядом, а не верить на слово.</p>
+    где без заедания или ножниц не обходится. Здесь таких — десять; оба борда размечены
+    целиком, чтобы видеть цену рядом с ЙЦУКЕН, а не верить на слово.</p>
     <ul class="legend">
       <li><span class="sw bad"></span>заедание (один палец)</li>
       <li><span class="sw shear"></span>ножницы (соседние пальцы, через ряд)</li>
