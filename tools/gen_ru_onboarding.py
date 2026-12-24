@@ -397,11 +397,11 @@ def loser_card(word, jc, opt):
     m_jc, m_opt = metrics(word, jc), metrics(word, opt)
     jc_svg = board_svg(word, jc, "ЙЦУКЕН", both)
     opt_svg = board_svg(word, opt, "сбалансированная", both)
-    pills = (f'<span class="pill bad">Сбалансированная: {m_opt["sfb"]} SFB</span>'
-             f'<span class="pill shear">ножницы: {m_opt["scissor"]}</span>'
+    pills = (f'<span class="pill bad">ЙЦУКЕН: {m_jc["sfb"]} SFB</span>'
+             f'<span class="pill shear">ножницы: {m_jc["scissor"]}</span>'
              f'<span class="arrow">→</span>'
-             f'<span class="pill bad">ЙЦУКЕН: {m_jc["sfb"]} SFB</span>'
-             f'<span class="pill shear">ножницы: {m_jc["scissor"]}</span>')
+             f'<span class="pill bad">Сбалансированная: {m_opt["sfb"]} SFB</span>'
+             f'<span class="pill shear">ножницы: {m_opt["scissor"]}</span>')
     return f"""      <div class="wordcard">
         <div class="wordhead"><span class="word">{word}</span>{pills}</div>
         <div class="boards">
