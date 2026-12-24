@@ -206,7 +206,7 @@ def pool_words():
 def rank():
     jc, opt = assert_layers()
     words = pool_words()
-    rollers, rescues = [], []
+    rollers, rescues, losers = [], [], []
     for w in words:
         m_jc, m_opt = metrics(w, jc), metrics(w, opt)
         if not m_jc or not m_opt:
@@ -215,10 +215,15 @@ def rank():
             rollers.append((w, m_jc, m_opt))
         if rescue_p(m_jc, m_opt):
             rescues.append((w, m_jc, m_opt))
+        if m_opt["sfb"] or m_opt["scissor"]:
+            losers.append((w, m_jc, m_opt))
     rollers.sort(key=lambda t: (-t[2]["roll"], t[2]["sfb"], len(t[0])))
     rescues.sort(key=lambda t: (-t[1]["sfb"], -t[2]["roll"], len(t[0])))
+    losers.sort(key=lambda t: (-(t[2]["sfb"] + t[2]["scissor"]),
+                               t[1]["sfb"] + t[1]["scissor"], len(t[0])))
 
-    print(f"pool: {len(words)} words; rollers: {len(rollers)}, rescues: {len(rescues)}")
+    print(f"pool: {len(words)} words; rollers: {len(rollers)}, rescues: {len(rescues)}, "
+          f"opt-losers: {len(losers)}")
     print("\n== ROLLERS (balanced layer: 0 SFB/LSB/scissor, >= %d clean rolls) ==" % MIN_ROLLS)
     print(f"{'word':<12} {'len':>3}  {'ЙЦУКЕН sfb/roll':>15}  {'OPT sfb/roll/lsb/sc':>19}")
     for w, a, b in rollers[:40]:
@@ -226,6 +231,10 @@ def rank():
     print("\n== RESCUES (ЙЦУКЕН >= %d SFB -> balanced 0 SFB, no LSB/scissor) ==" % MIN_JC_SFB)
     print(f"{'word':<12} {'len':>3}  {'ЙЦУКЕН sfb/roll':>15}  {'OPT sfb/roll/lsb/sc':>19}")
     for w, a, b in rescues[:40]:
+        print(f"{w:<12} {len(w):>3}  {a['sfb']:>6}/{a['roll']:<8}  {b['sfb']:>3}/{b['roll']}/{b['lsb']}/{b['scissor']}")
+    print("\n== OPT-LOSERS (balanced layer: >= 1 SFB or scissor) ==")
+    print(f"{'word':<12} {'len':>3}  {'ЙЦУКЕН sfb/roll':>15}  {'OPT sfb/roll/lsb/sc':>19}")
+    for w, a, b in losers[:60]:
         print(f"{w:<12} {len(w):>3}  {a['sfb']:>6}/{a['roll']:<8}  {b['sfb']:>3}/{b['roll']}/{b['lsb']}/{b['scissor']}")
 
 
@@ -241,13 +250,17 @@ RESCUES = [  # 10 words that stutter on ЙЦУКЕН and come clean on the balan
     "макака", "картонка", "переписка", "капкан", "трактор",
     "заморозки", "пепел", "скатерть", "напиток", "мороженое",
 ]
+LOSES = [  # 10 words that cost the balanced layer itself an SFB and/or a scissor
+    "барабан", "солнце", "попугай", "гвоздь", "вперёд",
+    "кабачок", "лепёшка", "банан", "очередь", "рыбак",
+]
 
 
 def check_selections():
     jc, opt = assert_layers()
-    sel = ROLLERS + RESCUES
-    if len(ROLLERS) != 10 or len(RESCUES) != 10:
-        raise SystemExit("pick exactly 10 rollers and 10 rescues")
+    sel = ROLLERS + RESCUES + LOSES
+    if len(ROLLERS) != 10 or len(RESCUES) != 10 or len(LOSES) != 10:
+        raise SystemExit("pick exactly 10 rollers, 10 rescues and 10 losers")
     if len(set(sel)) != len(sel):
         raise SystemExit("duplicate word in the selections")
     for w in sel:
@@ -262,6 +275,8 @@ def check_selections():
             raise SystemExit(f"{w}: not a roller on the balanced layer: {m_opt}")
         if w in RESCUES and not rescue_p(m_jc, m_opt):
             raise SystemExit(f"{w}: not a rescue: jc={m_jc} opt={m_opt}")
+        if w in LOSES and not (m_opt["sfb"] or m_opt["scissor"]):
+            raise SystemExit(f"{w}: not a loser on the balanced layer: opt={m_opt}")
     return jc, opt
 
 
@@ -285,8 +300,8 @@ def board_svg(word, layout, name, mark):
     """One static SVG board with the word's numbered path.
 
     `mark(a, b)` classifies a transition for THIS board: 'bad' (SFB), 'good'
-    (roll) or None -- so the ЙЦУКЕН board shows its SFBs red and the balanced
-    board shows its rolls green.
+    (roll), 'shear' (scissors -- a roll stretched across two rows) or None --
+    each board paints only what it is asked to show.
     """
     letters = {slot: ch for ch, slot in layout.items()}
     slots = [layout[ch] for ch in word]
@@ -320,7 +335,7 @@ def board_svg(word, layout, name, mark):
             continue
         x2, y2 = slot_xy(b)
         kind = mark(a, b)
-        cls = {"bad": "bad", "good": "good"}.get(kind, "flat")
+        cls = {"bad": "bad", "good": "good", "shear": "shear"}.get(kind, "flat")
         out.append(f'<line class="seg {cls}" x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}"/>')
     # step badges, repeats nudged so both numbers stay readable
     nudge = 0
@@ -367,6 +382,35 @@ def word_card(word, jc, opt, kind):
       </div>"""
 
 
+def loser_card(word, jc, opt):
+    """Card for a word that still costs the balanced layer: SFB and/or scissors.
+
+    Unlike sections 01/02 the marking here is the full picture on BOTH boards
+    (red SFB, purple scissors, green rolls), so the two can be compared as-is.
+    """
+    def both(a, b):
+        if O.is_sfb(a, b):
+            return "bad"
+        if O.is_scissor(a, b):
+            return "shear"
+        return "good" if O.is_roll(a, b) else None
+    m_jc, m_opt = metrics(word, jc), metrics(word, opt)
+    jc_svg = board_svg(word, jc, "ЙЦУКЕН", both)
+    opt_svg = board_svg(word, opt, "сбалансированная", both)
+    pills = (f'<span class="pill bad">Сбалансированная: {m_opt["sfb"]} SFB</span>'
+             f'<span class="pill shear">ножницы: {m_opt["scissor"]}</span>'
+             f'<span class="arrow">→</span>'
+             f'<span class="pill bad">ЙЦУКЕН: {m_jc["sfb"]} SFB</span>'
+             f'<span class="pill shear">ножницы: {m_jc["scissor"]}</span>')
+    return f"""      <div class="wordcard">
+        <div class="wordhead"><span class="word">{word}</span>{pills}</div>
+        <div class="boards">
+          <div class="bwrap"><div class="boardcap">Сбалансированная</div>{opt_svg}</div>
+          <div class="bwrap"><div class="boardcap">ЙЦУКЕН</div>{jc_svg}</div>
+        </div>
+      </div>"""
+
+
 def full_board_svg(layout, title):
     letters = {slot: ch for ch, slot in layout.items()}
     out = [f'<svg class="wsvg" viewBox="0 0 {BOARD_W} {BOARD_H}" role="img" aria-label="{title}">']
@@ -395,6 +439,7 @@ CSS = """
     --accent: #b07d1e; --accent-ink: #7a5410;
     --keycap-bg: #f6f7fa; --keycap-ink: #1a1d26;
     --good: #2f8f5b; --good-bg: #e5f2ea; --bad: #c0503f; --bad-bg: #f7e7e3;
+    --shear: #7d5bb5; --shear-bg: #efe9f7;
     --home-ring: rgba(176,125,30,.55);
     --shadow: 0 1px 0 rgba(20,24,40,.04), 0 6px 20px -12px rgba(20,24,40,.28);
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -407,6 +452,7 @@ CSS = """
       --accent: #e0a844; --accent-ink: #f0c67e;
       --keycap-bg: #21252e; --keycap-ink: #eceef3;
       --good: #63c48c; --good-bg: #1a2a20; --bad: #e08475; --bad-bg: #2c1d1a;
+      --shear: #b39adb; --shear-bg: #241f30;
       --home-ring: rgba(224,168,68,.5);
       --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 26px -14px rgba(0,0,0,.6);
     }
@@ -417,6 +463,7 @@ CSS = """
     --accent: #e0a844; --accent-ink: #f0c67e;
     --keycap-bg: #21252e; --keycap-ink: #eceef3;
     --good: #63c48c; --good-bg: #1a2a20; --bad: #e08475; --bad-bg: #2c1d1a;
+    --shear: #b39adb; --shear-bg: #241f30;
     --home-ring: rgba(224,168,68,.5);
     --shadow: 0 1px 0 rgba(0,0,0,.3), 0 10px 26px -14px rgba(0,0,0,.6);
   }
@@ -437,13 +484,14 @@ CSS = """
   .boardcap { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); text-align: center; margin-top: .45rem; }
   .legend { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 0; padding: 0; list-style: none; font-size: .9rem; color: var(--ink-soft); }
   .legend .sw { display: inline-block; width: 1.6rem; height: .45rem; border-radius: 3px; vertical-align: middle; margin-right: .45rem; }
-  .sw.bad { background: var(--bad); } .sw.good { background: var(--good); } .sw.flat { background: var(--ink-faint); opacity: .5; }
+  .sw.bad { background: var(--bad); } .sw.good { background: var(--good); } .sw.shear { background: var(--shear); } .sw.flat { background: var(--ink-faint); opacity: .5; }
   .wordcard { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.2rem 1.2rem; box-shadow: var(--shadow); margin-top: 1rem; }
   .wordhead { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .8rem; }
   .word { font-size: 1.25rem; font-weight: 760; letter-spacing: .01em; margin-right: .4rem; }
   .pill { font-family: var(--font-mono); font-size: .72rem; padding: .18rem .6rem; border-radius: 999px; white-space: nowrap; }
   .pill.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad); }
   .pill.good { background: var(--good-bg); color: var(--good); border: 1px solid var(--good); }
+  .pill.shear { background: var(--shear-bg); color: var(--shear); border: 1px solid var(--shear); }
   .arrow { color: var(--ink-faint); }
   .boards { display: flex; flex-wrap: wrap; gap: 1.2rem; }
   .boards .bwrap { flex: 1 1 300px; min-width: min(300px, 100%); }
@@ -451,12 +499,14 @@ CSS = """
   .kcap.home { stroke: var(--home-ring); stroke-width: 1.6; }
   .kcap.hit-bad { fill: var(--bad-bg); stroke: var(--bad); stroke-width: 1.6; }
   .kcap.hit-good { fill: var(--good-bg); stroke: var(--good); stroke-width: 1.6; }
+  .kcap.hit-shear { fill: var(--shear-bg); stroke: var(--shear); stroke-width: 1.6; }
   .kempty { fill: none; stroke: var(--border); stroke-dasharray: 3 4; opacity: .6; }
   .klbl { font-family: var(--font-mono); font-size: 12.5px; fill: var(--keycap-ink); text-anchor: middle; pointer-events: none; }
   .seg { stroke-linecap: round; }
   .seg.flat { stroke: var(--ink-faint); stroke-width: 1.3; opacity: .5; }
   .seg.bad { stroke: var(--bad); stroke-width: 3; }
   .seg.good { stroke: var(--good); stroke-width: 3; }
+  .seg.shear { stroke: var(--shear); stroke-width: 3; }
   .seg.rep { stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 2 3; }
   .step { fill: var(--surface); stroke: var(--ink-soft); stroke-width: 1; }
   .knum { font-family: var(--font-sans); font-size: 9px; font-weight: 700; fill: var(--ink-soft); text-anchor: middle; }
@@ -469,6 +519,7 @@ def gen():
     jc, opt = check_selections()
     cards_r = "\n".join(word_card(w, jc, opt, "roller") for w in ROLLERS)
     cards_s = "\n".join(word_card(w, jc, opt, "rescue") for w in RESCUES)
+    cards_l = "\n".join(loser_card(w, jc, opt) for w in LOSES)
     boards = f"""        <div>
           <div class="boardcap">ЙЦУКЕН — как на всех клавиатурах</div>
 {full_board_svg(jc, 'ЙЦУКЕН')}
@@ -484,11 +535,12 @@ def gen():
 <style>{CSS}</style>
 <div class="wrap">
   <p class="eyebrow">L_RU_OPT · онбординг</p>
-  <h1>Заедания и перекаты — на двадцати словах</h1>
+  <h1>Заедания и перекаты — на тридцати словах</h1>
   <p class="lede">Каждое слово набрано на обеих раскладках; цифры — порядок нажатий.
-  <b>Красное</b> — заедание: две разные клавиши одним пальцем. <b>Зелёное</b> — перекат:
+  <b>Красное</b> — заедание (SFB): две разные клавиши одним пальцем. <b>Зелёное</b> — перекат:
   соседние пальцы одной руки, то самое движение, ради которого сделана сбалансированная
-  раскладка. Откуда взялась раскладка и что стоит за цифрами —
+  раскладка. <b>Фиолетовое</b> — ножницы: перекат, растянутый через ряд, — соседним пальцам
+  приходится тянуться в другой ряд. Откуда взялась раскладка и что стоит за цифрами —
   <a href="ru-balanced-layout.md">в основном разборе</a>; сетки клавиш —
   <a href="reference.md">в reference.md</a>.</p>
 
@@ -521,6 +573,22 @@ def gen():
     клавишам — и на которых сбалансированная убирает заедания в ноль, а часть пути
     обращает в перекаты. Это самый честный аргумент в разговоре «а есть ли разница».</p>
 {cards_s}
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Неудачные слова</h2>
+    <p class="sub">Честность прежде всего: и на сбалансированной раскладке есть слова,
+    где без заедания или ножниц не обходится. Здесь таких — десять. В отличие от разделов
+    выше, борды перевёрнуты: слева — сбалансированная, справа — ЙЦУКЕН; оба размечены
+    целиком, чтобы видеть цену рядом, а не верить на слово.</p>
+    <ul class="legend">
+      <li><span class="sw bad"></span>заедание (один палец)</li>
+      <li><span class="sw shear"></span>ножницы (соседние пальцы, через ряд)</li>
+      <li><span class="sw good"></span>перекат (соседние пальцы; изредка за ним скрыто ещё
+      и растяжение — его цена не показана)</li>
+      <li><span class="sw flat"></span>нейтральный переход</li>
+    </ul>
+{cards_l}
   </section>
 
   <footer>Сгенерировано <code>tools/gen_ru_onboarding.py</code> (--gen); выборка слов
