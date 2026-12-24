@@ -13,6 +13,10 @@ typing** (`make corpus-ru`). The goal was BOO's roll-feel *without* its annoying
 > not inlined here because GitHub's Markdown sanitiser strips the `<script>`/
 > `<style>` this page needs.)
 
+A playful onboarding companion — thirty words: ten where ЙЦУКЕН stutters and
+this layout rolls, ten it rescues outright, and ten where even this layout
+pays an SFB or a scissor: [`ru-onboarding.html`](ru-onboarding.html).
+
 ## The layout
 
 ```
