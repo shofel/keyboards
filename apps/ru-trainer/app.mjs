@@ -3,18 +3,32 @@ const $ = id => document.getElementById(id);
 const STORAGE = 'cantor-russian-words-v1';
 let state=freshState(), keys=[], target='', playing=false, composing=false, previous='', errors=0, assisted=false, session=0, cleanSession=0, review=false, paused=false, storageOK=true, imported=false;
 let preferences={mode:'native', labels:true, personal:false};
-let loadWarning='';
+let loadWarning='', lastSaved=null;
 try {
   const saved=localStorage.getItem(STORAGE);
   if(saved) {
     const data=JSON.parse(saved); state=validateState(data.progress);
     if (['native','boo'].includes(data.preferences?.mode)) preferences.mode=data.preferences.mode;
     for (const k of ['labels','personal']) if (typeof data.preferences?.[k]==='boolean') preferences[k]=data.preferences[k];
+    lastSaved=saved;
   }
 } catch { storageOK=false; loadWarning='Saved data could not be loaded. It has not been overwritten. Export this visit before closing.'; }
+// Another open tab of this app writes the same storage key; without this
+// listener a stale tab would silently overwrite newer progress on its next save.
+window.addEventListener('storage', event=>{
+  if(event.key!==STORAGE||event.storageArea!==localStorage||event.newValue===null||event.newValue===lastSaved)return;
+  try {
+    const data=JSON.parse(event.newValue); state=validateState(data.progress);
+    if(['native','boo'].includes(data.preferences?.mode))preferences.mode=data.preferences.mode;
+    for(const k of ['labels','personal'])if(typeof data.preferences?.[k]==='boolean')preferences[k]=data.preferences[k];
+    lastSaved=event.newValue;$('mode').value=preferences.mode;$('labels').checked=preferences.labels;$('personal').checked=preferences.personal;
+    modeHelp();refreshBoard();renderProgress();status('Progress synced from another open tab.');
+  } catch {/* Malformed external data is ignored; our next save replaces it. */}
+});
 function save(){
   if(!storageOK && !imported) { renderProgress(); return; }
-  try {localStorage.setItem(STORAGE,JSON.stringify({progress:state,preferences}));storageOK=true;}
+  const blob=JSON.stringify({progress:state,preferences});
+  try {localStorage.setItem(STORAGE,blob);storageOK=true;lastSaved=blob;}
   catch {storageOK=false;}
   renderProgress();
 }

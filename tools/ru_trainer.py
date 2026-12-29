@@ -78,6 +78,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():
             return
+        port = self.server.server_address[1]
+        # localhost and 127.0.0.1 are separate origins for browser storage;
+        # sending everything to one host keeps progress shared across tabs.
+        if self.headers.get("Host") == f"localhost:{port}":
+            self.send_response(301)
+            self.send_header("Location", f"http://{HOST}:{port}{self.path}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         path = urlsplit(self.path).path
         if path == "/health":
             self.send_bytes(json.dumps({"app": IDENTITY, "root": str(ROOT)}).encode(), "application/json")

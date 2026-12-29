@@ -62,6 +62,14 @@ class ServerTests(unittest.TestCase):
         self.assertGreater(self.server.last_seen, previous)
         self.assertEqual(trainer.health(self.port)['app'], trainer.IDENTITY)
 
+    def test_localhost_redirects_to_loopback_ip(self):
+        conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=2)
+        conn.request('GET', '/app.mjs', headers={'Host': f'localhost:{self.port}'})
+        response = conn.getresponse()
+        status, location = response.status, response.getheader('Location')
+        conn.close()
+        self.assertEqual((status, location), (301, f'http://127.0.0.1:{self.port}/app.mjs'))
+
     def test_reference_is_generated_not_copied(self):
         source=(trainer.ROOT/'docs/reference.md').read_text()
         self.assertIn('L_RU_OPT', source)
